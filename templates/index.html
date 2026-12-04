@@ -9,14 +9,15 @@
 
 <section class="hero hero-home">
 
-    <iframe class="hero-bg-video"
-        src="https://www.youtube-nocookie.com/embed/9p2vTZ5hX-s?autoplay=1&mute=1&loop=1&playlist=9p2vTZ5hX-s&playsinline=1&controls=0&rel=0"
-        title="NIBE Limited Background Video"
-        frameborder="0"
-        allow="autoplay; fullscreen"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen>
-    </iframe>
+<iframe class="hero-bg-video"
+    src="https://www.youtube-nocookie.com/embed/Jw38TcCWei0?autoplay=1&mute=1&loop=1&playlist=Jw38TcCWei0&playsinline=1&controls=0&rel=0"
+    title="NIBE Limited Background Video"
+    frameborder="0"
+    loading="eager"
+    allow="autoplay; fullscreen"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+</iframe>
 
     <div class="hero-overlay"></div>
 
@@ -80,22 +81,59 @@
         </div>
 
         <div class="right-side">
-            <div class="video-box">
-                <video autoplay muted loop playsinline>
-                    <source src="{% static 'videos/Index about us vdo.mp4' %}" type="video/mp4">
-                </video>
+            
+            <div class="nibe-group-slider" id="nibeGroupSlider">
+
+
+            <!-- SLIDE 1: NIBE GROUP BRANDING -->
+            <div class="nibe-slide active">
+                <div class="nibe-slide-one">
+                    <img
+                        src="{% static 'images/about/nibe-about-frame1.png' %}"
+                        alt="NIBE Group Branding"
+                        class="nibe-slide-one-image">
+                </div>
             </div>
 
-            <!--<div class="video-box1">
-                <iframe 
-                    src="https://www.youtube.com/embed/-j5Zg35Gu3s?autoplay=1&mute=1&controls=0&rel=0&loop=1&playlist=-j5Zg35Gu3s"
-                    title="YouTube video player"
-                    frameborder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen>
-                </iframe>
-            </div>-->
+            <!-- SLIDE 2: ABOUT NIBE GROUP -->
+            <div class="nibe-slide">
+                <div class="nibe-slide-one">
+                    <img
+                        src="{% static 'images/about/nibe-about-frame2.png' %}"
+                        alt="About NIBE Group"
+                        class="nibe-slide-one-image">
+                </div>
+            </div>
+
+            <!-- SLIDE 3: CORPORATE HIGHLIGHTS -->
+            <div class="nibe-slide">
+                <div class="nibe-slide-one">
+                    <img
+                        src="{% static 'images/about/nibe-about-frame3.png' %}"
+                        alt="NIBE Group Corporate Highlights"
+                        class="nibe-slide-one-image">
+                </div>
+            </div>
+
+
+                <!-- PREVIOUS / NEXT CONTROLS -->
+                <button type="button" class="nibe-slider-arrow nibe-prev"
+                        aria-label="Previous slide">&#10094;</button>
+
+                <button type="button" class="nibe-slider-arrow nibe-next"
+                        aria-label="Next slide">&#10095;</button>
+
+                <!-- THREE PAGINATION INDICATORS -->
+                <div class="nibe-slider-dots">
+                    <button type="button" class="nibe-dot active"
+                            aria-label="Go to slide 1"></button>
+                    <button type="button" class="nibe-dot"
+                            aria-label="Go to slide 2"></button>
+                    <button type="button" class="nibe-dot"
+                            aria-label="Go to slide 3"></button>
+                </div>
+
+            </div>
 
             <div class="bottom-boxes">
                 <div class="sub-box1">
@@ -140,11 +178,11 @@
     <section class="gallery-slider">
         <div class="slider-track">
             <img loading="lazy" src="{% static 'images/home/slider/img1.jpg' %}" alt="">
-            <img loading="lazy" src="{% static 'images/home/slider/img2.jpg' %}" alt="">
-            <img loading="lazy" src="{% static 'images/home/slider/img3.jpg' %}" alt="">
+            {% comment %} <img loading="lazy" src="{% static 'images/home/slider/img2.jpg' %}" alt="">
+            <img loading="lazy" src="{% static 'images/home/slider/img3.jpg' %}" alt=""> {% endcomment %}
             <img loading="lazy" src="{% static 'images/home/slider/img4.jpg' %}" alt="">
             <img loading="lazy" src="{% static 'images/home/slider/img5.jpg' %}" alt="">
-            <img loading="lazy" src="{% static 'images/home/slider/img6.jpg' %}" alt="">
+            {% comment %} <img loading="lazy" src="{% static 'images/home/slider/img6.jpg' %}" alt=""> {% endcomment %}
             <img loading="lazy" src="{% static 'images/home/slider/img7.jpg' %}" alt="">
             <img loading="lazy" src="{% static 'images/home/slider/img8.jpg' %}" alt="">
             <img loading="lazy" src="{% static 'images/home/slider/img9.jpg' %}" alt="">
@@ -152,11 +190,11 @@
 
             <!-- Duplicate -->
             <img loading="lazy" src="{% static 'images/home/slider/img1.jpg' %}" alt="">
-            <img loading="lazy" src="{% static 'images/home/slider/img2.jpg' %}" alt="">
-            <img loading="lazy" src="{% static 'images/home/slider/img3.jpg' %}" alt="">
+            {% comment %} <img loading="lazy" src="{% static 'images/home/slider/img2.jpg' %}" alt="">
+            <img loading="lazy" src="{% static 'images/home/slider/img3.jpg' %}" alt=""> {% endcomment %}
             <img loading="lazy" src="{% static 'images/home/slider/img4.jpg' %}" alt="">
             <img loading="lazy" src="{% static 'images/home/slider/img5.jpg' %}" alt="">
-            <img loading="lazy" src="{% static 'images/home/slider/img6.jpg' %}" alt="">
+            {% comment %} <img loading="lazy" src="{% static 'images/home/slider/img6.jpg' %}" alt=""> {% endcomment %}
             <img loading="lazy" src="{% static 'images/home/slider/img7.jpg' %}" alt="">
             <img loading="lazy" src="{% static 'images/home/slider/img8.jpg' %}" alt="">
             <img loading="lazy" src="{% static 'images/home/slider/img9.jpg' %}" alt="">
@@ -185,7 +223,9 @@
             </div>
             <div class="trial-card-body">
                 <h3>SuryAstra</h3>
-                <p class="trial-subtitle">Universal Rocket Launcher System</p>
+                <p class="trial-subtitle">Successful Demonstration of Universal Rocket 
+                    Launcher System. <br> SuryaAstra to DG artillery.
+                <br> Range - 450km, 300km, 150km</p>
                 
                 <span class="trial-btn">View Trial Details →</span>
             </div>
@@ -202,7 +242,9 @@
             </div>
             <div class="trial-card-body">
                 <h3>GarudAstra</h3>
-                <p class="trial-subtitle">Vehicle mountained 120mm mortor system.</p>
+                <p class="trial-subtitle">Successful Demonstration of 120mm Laser Guided Iron 
+                    String. <br> GarudAstra to DG Infantry.
+                <br> Range - upto 10km</p>
                
                 <span class="trial-btn">View Trial Details →</span>
             </div>
@@ -217,7 +259,9 @@
             </div>
             <div class="trial-card-body">
                 <h3>VayuAstra</h3>
-                <p class="trial-subtitle">Advanced precision-guided loitering munition.</p>
+                <p class="trial-subtitle">Successful Demonstration of Advanced precision-guided 
+                    loitering munition. <br> VayuAstra to DG artillery.
+                <br> Range - 100km, 300km, 1000km</p>
                
                 <span class="trial-btn">View Trial Details →</span>
             </div>

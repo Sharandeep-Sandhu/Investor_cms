@@ -2185,3 +2185,98 @@ async function loadSubsidiaryFinancials() {
 }
 
 document.addEventListener("DOMContentLoaded", loadSubsidiaryFinancials);
+
+
+/* ==========================================
+   NIBE GROUP ABOUT US - 3 SLIDE SLIDER
+========================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+    const slider = document.getElementById("nibeGroupSlider");
+
+    if (!slider) return;
+
+    const slides = slider.querySelectorAll(".nibe-slide");
+    const dots = slider.querySelectorAll(".nibe-dot");
+    const prevButton = slider.querySelector(".nibe-prev");
+    const nextButton = slider.querySelector(".nibe-next");
+
+    if (!slides.length || !dots.length) return;
+
+    let currentIndex = 0;
+    let autoSlideInterval;
+
+    const slideDuration = 5000;
+
+    function showSlide(index) {
+        currentIndex = (index + slides.length) % slides.length;
+
+        slides.forEach((slide, i) => {
+            slide.classList.toggle("active", i === currentIndex);
+        });
+
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("active", i === currentIndex);
+        });
+    }
+
+    function nextSlide() {
+        showSlide(currentIndex + 1);
+    }
+
+    function previousSlide() {
+        showSlide(currentIndex - 1);
+    }
+
+    function startAutoSlide() {
+        stopAutoSlide();
+
+        autoSlideInterval = setInterval(() => {
+            nextSlide();
+        }, slideDuration);
+    }
+
+    function stopAutoSlide() {
+        if (autoSlideInterval) {
+            clearInterval(autoSlideInterval);
+        }
+    }
+
+    function resetAutoSlide() {
+        startAutoSlide();
+    }
+
+    nextButton.addEventListener("click", function () {
+        nextSlide();
+        resetAutoSlide();
+    });
+
+    prevButton.addEventListener("click", function () {
+        previousSlide();
+        resetAutoSlide();
+    });
+
+    dots.forEach((dot, index) => {
+        dot.addEventListener("click", function () {
+            showSlide(index);
+            resetAutoSlide();
+        });
+    });
+
+    // Pause automatic sliding when the mouse is over the slider.
+    slider.addEventListener("mouseenter", stopAutoSlide);
+    slider.addEventListener("mouseleave", startAutoSlide);
+
+    // Pause automatic sliding when the browser tab is hidden.
+    document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+            stopAutoSlide();
+        } else {
+            startAutoSlide();
+        }
+    });
+
+    // Start with the first slide.
+    showSlide(0);
+    startAutoSlide();
+});
