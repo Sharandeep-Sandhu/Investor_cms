@@ -782,11 +782,8 @@ def _public_document(request, obj, bucket=""):
 
 
 def _published(model):
-    return model.objects.filter(
-        published=True
-    ).order_by(
-        "-created_at", "-id"
-    )
+    return model.objects.filter(published=True).order_by("-updated_at", "-created_at", "-id")
+
 
 @never_cache
 def public_investor_documents(request):
@@ -949,7 +946,7 @@ def public_investor_documents(request):
         docs = CustomDocument.objects.filter(
             section=section,
             published=True,
-        ).order_by("-created_at", "-id")
+        ).order_by("-updated_at", "-created_at", "-id")
         add_section(
             f"custom_{section.id}",
             section.name,

@@ -82,20 +82,30 @@
         });
     }
 
-    function table(headers, rows) {
-        const head = headers.map((header) => `<th>${escapeHtml(header)}</th>`).join("");
-        const body = rows.length
-            ? rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("")
-            : `<tr><td colspan="${headers.length}">No documents have been published in this section yet.</td></tr>`;
-        return `
-            <div class="table-wrapper">
-                <table>
-                    <thead><tr>${head}</tr></thead>
-                    <tbody>${body}</tbody>
-                </table>
-            </div>
-        `;
-    }
+
+function table(headers, rows) {
+    const head = headers.map((header) => {
+        const dateColumn = header.toLowerCase().includes("date");
+        return `<th${dateColumn ? ' class="date-column"' : ""}>${escapeHtml(header)}</th>`;
+    }).join("");
+
+    const body = rows.length
+        ? rows.map((row) => `<tr>${row.map((cell, index) => {
+            const dateColumn = headers[index].toLowerCase().includes("date");
+            return `<td${dateColumn ? ' class="date-column"' : ""}>${cell}</td>`;
+        }).join("")}</tr>`).join("")
+        : `<tr><td colspan="${headers.length}">No documents have been published in this section yet.</td></tr>`;
+
+    return `
+        <div class="table-wrapper">
+            <table>
+                <thead><tr>${head}</tr></thead>
+                <tbody>${body}</tbody>
+            </table>
+        </div>
+    `;
+}
+
 
     function yearMenu(title, years, backAction) {
         const items = years.map(([year]) => `
